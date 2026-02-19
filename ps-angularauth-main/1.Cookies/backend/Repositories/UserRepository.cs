@@ -1,0 +1,24 @@
+﻿using Globomantics.Backend.Models;
+
+namespace Globomantics.Backend.Repositories;
+
+public class UserRepository
+{
+    private List<UserModel> users = new()
+    {
+        new UserModel { Id = 3522, Name = "john", Password = "test",
+            FavoriteColor = "blue", Role = "Admin", GoogleId = "101517359495305583936" }
+    };
+
+    public UserModel? GetByUsernameAndPassword(string username, string password)
+    {
+        var user = users.SingleOrDefault(u => u.Name.ToLower() == username.ToLower() && u.Password == password);
+        return user;
+    }
+
+    public UserModel? GetByGoogleId(string googleId)
+    {
+        var user = users.SingleOrDefault(u => u.GoogleId == googleId);
+        return user;
+    }
+}
